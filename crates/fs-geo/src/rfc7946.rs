@@ -3,9 +3,10 @@
 //! Pattern: Specification – one object per strictness; `geojson` reads the JSON, the rules of the RFC that it does
 //! not check are ours: length and range of every position, length of lines, closing of rings.
 
+use fs_types::coded::Coded;
 use geojson::{Feature, Geometry, GeometryValue, Position};
 
-use crate::{GeoProblem, Shape, Specification};
+use crate::{GeoCode, Shape, Specification};
 
 /// What a new geometry must be: positions valid and shape as RFC 7946 asks. Empty `coordinates` are allowed
 /// (section 3.1); an empty line or ring inside them is not.
@@ -23,11 +24,11 @@ pub struct Rfc7946Feature;
 
 /// Pattern: Strategy – what a reading asks of lines and rings beyond valid positions; by default nothing.
 trait Asked {
-    fn line(&self, _positions: &[Position]) -> Result<(), GeoProblem> {
+    fn line(&self, _positions: &[Position]) -> Result<(), Coded<GeoCode>> {
         Ok(())
     }
 
-    fn ring(&self, _positions: &[Position]) -> Result<(), GeoProblem> {
+    fn ring(&self, _positions: &[Position]) -> Result<(), Coded<GeoCode>> {
         Ok(())
     }
 }
@@ -35,38 +36,38 @@ trait Asked {
 impl Asked for StoredGeometry {}
 
 impl Asked for Rfc7946 {
-    fn line(&self, positions: &[Position]) -> Result<(), GeoProblem> {
+    fn line(&self, positions: &[Position]) -> Result<(), Coded<GeoCode>> {
         if positions.len() < 2 {
-            return Err(GeoProblem::Line);
+            return Err(GeoCode::Line.failure());
         }
         Ok(())
     }
 
-    fn ring(&self, positions: &[Position]) -> Result<(), GeoProblem> {
+    fn ring(&self, positions: &[Position]) -> Result<(), Coded<GeoCode>> {
         let closed = positions.first() == positions.last();
         if positions.len() < 4 || !closed {
-            return Err(GeoProblem::Ring);
+            return Err(GeoCode::Ring.failure());
         }
         Ok(())
     }
 }
 
 /// Length and WGS 84 range of one position. `geojson` refuses fewer than two numbers itself, not more than three.
-fn position(position: &Position) -> Result<(), GeoProblem> {
+fn position(position: &Position) -> Result<(), Coded<GeoCode>> {
     let ([lon, lat] | [lon, lat, _]) = *position.as_slice() else {
-        return Err(GeoProblem::Position);
+        return Err(GeoCode::Position.failure());
     };
     if !(-180.0..=180.0).contains(&lon) || !(-90.0..=90.0).contains(&lat) {
-        return Err(GeoProblem::OutsideWgs84);
+        return Err(GeoCode::OutsideWgs84.failure());
     }
     Ok(())
 }
 
-fn positions(list: &[Position]) -> Result<(), GeoProblem> {
+fn positions(list: &[Position]) -> Result<(), Coded<GeoCode>> {
     list.iter().try_for_each(position)
 }
 
-fn rings(polygon: &[Vec<Position>], asked: &impl Asked) -> Result<(), GeoProblem> {
+fn rings(polygon: &[Vec<Position>], asked: &impl Asked) -> Result<(), Coded<GeoCode>> {
     polygon.iter().try_for_each(|ring| {
         positions(ring)?;
         asked.ring(ring)
@@ -74,7 +75,7 @@ fn rings(polygon: &[Vec<Position>], asked: &impl Asked) -> Result<(), GeoProblem
 }
 
 /// The one walk over the closed set of geometry kinds of RFC 7946.
-fn check(geometry: &Geometry, asked: &impl Asked) -> Result<(), GeoProblem> {
+fn check(geometry: &Geometry, asked: &impl Asked) -> Result<(), Coded<GeoCode>> {
     match &geometry.value {
         GeometryValue::Point { coordinates } => position(coordinates),
         GeometryValue::MultiPoint { coordinates } => positions(coordinates),
@@ -97,8 +98,8 @@ fn check(geometry: &Geometry, asked: &impl Asked) -> Result<(), GeoProblem> {
     }
 }
 
-fn read(wire: &str, asked: &impl Asked) -> Result<Shape, GeoProblem> {
-    let geometry: Geometry = wire.parse().map_err(|_| GeoProblem::NotGeoJson)?;
+fn read(wire: &str, asked: &impl Asked) -> Result<Shape, Coded<GeoCode>> {
+    let geometry: Geometry = wire.parse().map_err(|_| GeoCode::NotGeoJson.failure())?;
     check(&geometry, asked)?;
     Ok(Shape(geometry))
 }
@@ -106,7 +107,7 @@ fn read(wire: &str, asked: &impl Asked) -> Result<Shape, GeoProblem> {
 impl Specification for Rfc7946 {
     type Met = Shape;
 
-    fn admit(&self, wire: &str) -> Result<Shape, GeoProblem> {
+    fn admit(&self, wire: &str) -> Result<Shape, Coded<GeoCode>> {
         read(wire, self)
     }
 }
@@ -114,7 +115,7 @@ impl Specification for Rfc7946 {
 impl Specification for StoredGeometry {
     type Met = Shape;
 
-    fn admit(&self, wire: &str) -> Result<Shape, GeoProblem> {
+    fn admit(&self, wire: &str) -> Result<Shape, Coded<GeoCode>> {
         read(wire, self)
     }
 }
@@ -122,8 +123,8 @@ impl Specification for StoredGeometry {
 impl Specification for Rfc7946Feature {
     type Met = Option<Shape>;
 
-    fn admit(&self, wire: &str) -> Result<Option<Shape>, GeoProblem> {
-        let feature: Feature = wire.parse().map_err(|_| GeoProblem::NotGeoJson)?;
+    fn admit(&self, wire: &str) -> Result<Option<Shape>, Coded<GeoCode>> {
+        let feature: Feature = wire.parse().map_err(|_| GeoCode::NotGeoJson.failure())?;
         feature
             .geometry
             .map(|geometry| {

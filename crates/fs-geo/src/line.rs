@@ -2,10 +2,11 @@
 //!
 //! Pattern: Value object – two ends; it tells its length (through a [`Metric`]) and its shape itself.
 
+use fs_types::coded::Coded;
 use fs_types::{GeoPoint, Measure};
 use geojson::{Geometry, GeometryValue};
 
-use crate::{GeoProblem, Metric, Shape};
+use crate::{GeoCode, Metric, Shape};
 
 /// A straight line from one point to another. Not a route: nothing follows roads.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -37,7 +38,7 @@ impl StraightLine {
     ///
     /// # Errors
     /// As [`Metric::distance`].
-    pub fn length(&self, metric: &impl Metric) -> Result<Measure, GeoProblem> {
+    pub fn length(&self, metric: &impl Metric) -> Result<Measure, Coded<GeoCode>> {
         metric.distance(&self.from, &self.to)
     }
 

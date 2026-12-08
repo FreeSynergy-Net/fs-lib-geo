@@ -1,6 +1,6 @@
 //! The geometry cases of the former `tests/places.rs` of fs-maps (the place and store cases stay there).
 
-use fs_geo::{GeoProblem, Rfc7946, Rfc7946Feature, Specification, StoredGeometry};
+use fs_geo::{GeoCode, Rfc7946, Rfc7946Feature, Specification, StoredGeometry};
 
 #[test]
 fn what_rfc_7946_allows_passes() {
@@ -22,7 +22,7 @@ fn what_rfc_7946_allows_passes() {
 
 #[test]
 fn rejects_bad_geometries() {
-    use GeoProblem::{Line, NotGeoJson, OutsideWgs84, Position, Ring};
+    use GeoCode::{Line, NotGeoJson, OutsideWgs84, Position, Ring};
     for (geometry, why) in [
         (r#"{"type":"Point","coordinates":[200,0]}"#, OutsideWgs84),
         (r#"{"type":"Point","coordinates":[1]}"#, NotGeoJson),
@@ -53,7 +53,11 @@ fn rejects_bad_geometries() {
             Line,
         ),
     ] {
-        assert_eq!(Rfc7946.admit(geometry), Err(why), "{geometry}");
+        assert_eq!(
+            Rfc7946.admit(geometry).unwrap_err().code(),
+            why,
+            "{geometry}"
+        );
     }
 }
 
@@ -62,7 +66,10 @@ fn a_stored_geometry_needs_only_valid_positions() {
     let open = r#"{"type":"Polygon","coordinates":[[[0,0],[2,0],[2,1],[0,1]]]}"#;
     assert!(StoredGeometry.admit(open).is_ok());
     let outside = r#"{"type":"Point","coordinates":[0,91]}"#;
-    assert_eq!(StoredGeometry.admit(outside), Err(GeoProblem::OutsideWgs84));
+    assert_eq!(
+        StoredGeometry.admit(outside).unwrap_err().code(),
+        GeoCode::OutsideWgs84
+    );
 }
 
 #[test]

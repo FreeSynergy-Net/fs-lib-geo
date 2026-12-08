@@ -1,7 +1,8 @@
 //! The tests of the former `geouri.rs` of fs-maps, on `Rfc5870` and `GeoPoint`.
 
-use fs_geo::{Rfc5870, Specification};
+use fs_geo::{GeoCode, Rfc5870, Specification};
 use fs_types::GeoPoint;
+use fs_types::coded::{ErrorCode, Param, message_key};
 use proptest::prelude::*;
 
 fn read(text: &str) -> GeoPoint {
@@ -65,5 +66,18 @@ proptest! {
     fn roundtrip(lat in -89.9f64..=89.9, lon in -180.0f64..=180.0, alt in proptest::option::of(-500.0f64..9000.0), u in proptest::option::of(0.0f64..1000.0)) {
         let g = GeoPoint::new(lat, lon, alt, u).unwrap();
         prop_assert_eq!(read(&g.to_geo_uri()), g);
+    }
+}
+
+#[test]
+fn failures_are_codes() {
+    let failure = Rfc5870.admit("geo:91,0").unwrap_err();
+    assert_eq!(failure.clone().erase().message_key(), "geo-error-point");
+    assert_eq!(
+        failure.erase().param("problem"),
+        Some(&Param::Text("place.range".to_owned()))
+    );
+    for code in GeoCode::ALL {
+        assert!(message_key(*code).starts_with("geo-error-"));
     }
 }

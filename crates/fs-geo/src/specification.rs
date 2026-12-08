@@ -2,7 +2,8 @@
 //!
 //! Pattern: Specification – each rule of a standard over WGS 84 data is an object.
 
-use crate::GeoProblem;
+use crate::GeoCode;
+use fs_types::coded::Coded;
 
 /// Pattern: Specification – says whether a text from outside meets one rule; deviation: instead of yes it answers
 /// with the object that was admitted (parse, don't validate).
@@ -14,5 +15,5 @@ pub trait Specification {
     ///
     /// # Errors
     /// The part of the rule the text does not meet.
-    fn admit(&self, wire: &str) -> Result<Self::Met, GeoProblem>;
+    fn admit(&self, wire: &str) -> Result<Self::Met, Coded<GeoCode>>;
 }
