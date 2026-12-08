@@ -3,7 +3,7 @@
 //! Pattern: Adapter – our object around the geometry of `geojson`; `geo` computes on it. It is only made by a
 //! [`crate::Specification`] or from our own objects, so it is always valid WGS 84.
 
-use geo::BoundingRect;
+use geo::{BoundingRect, CoordsIter, MultiPoint, Point};
 
 use crate::{Bounds, Latitude, Longitude};
 
@@ -12,12 +12,15 @@ use crate::{Bounds, Latitude, Longitude};
 pub struct Shape(pub(crate) geojson::Geometry);
 
 impl Shape {
-    /// The smallest box around all positions, `None` without a position. A geometry that crosses the
-    /// antimeridian gives a box over the whole longitude (RFC 7946 section 5 allows that).
+    /// The smallest box around all positions (RFC 7946 section 5), also of a hole outside its outer ring; `None`
+    /// without a position. The edges are taken as written: a line that crosses the antimeridian uncut (which
+    /// section 3.1.9 asks producers to cut) gives the box of the long way round.
     #[must_use]
     pub fn bounds(&self) -> Option<Bounds> {
         let geometry = geo::Geometry::<f64>::try_from(&self.0).ok()?;
-        let rect = geometry.bounding_rect()?;
+        // Every position, not `geometry.bounding_rect()`: that looks at the outer ring of a polygon only.
+        let all: MultiPoint<f64> = geometry.coords_iter().map(Point::from).collect();
+        let rect = all.bounding_rect()?;
         Some(Bounds {
             west: Longitude(rect.min().x),
             south: Latitude(rect.min().y),

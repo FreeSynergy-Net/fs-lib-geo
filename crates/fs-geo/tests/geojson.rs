@@ -101,3 +101,16 @@ fn the_eastern_edge_keeps_180() {
     let bounds = Rfc7946.admit(line).unwrap().bounds().unwrap();
     assert_eq!(bounds.to_string(), "170,0,180,1");
 }
+
+#[test]
+fn the_box_covers_a_hole_outside_the_outer_ring() {
+    let polygon = r#"{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]],[[50,50],[51,50],[51,51],[50,50]]]}"#;
+    let bounds = StoredGeometry.admit(polygon).unwrap().bounds().unwrap();
+    assert_eq!(bounds.to_string(), "0,0,51,51");
+    let multi = format!(
+        r#"{{"type":"MultiPolygon","coordinates":[{}]}}"#,
+        "[[[0,0],[1,0],[1,1],[0,0]],[[50,50],[51,50],[51,51],[50,50]]]"
+    );
+    let bounds = StoredGeometry.admit(&multi).unwrap().bounds().unwrap();
+    assert_eq!(bounds.to_string(), "0,0,51,51");
+}
