@@ -1,0 +1,19 @@
+[package]
+name = "fs-geo"
+description = "WGS 84 calculations: strict geo: URI reading, GeoJSON geometry checks, bounding box, geodesic distance and line"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+# The one coordinate type (`GeoPoint`), `Measure` and `UnitRef`; no second point type here.
+fs-types = { version = "0.1.7", registry = "freesynergy" }
+# The foreign crates stay behind this crate: no type of theirs is in a public signature.
+geo = { version = "0.34.0", default-features = false }
+geojson = { version = "1.0.0", features = ["geo-types"] }
+
+[dev-dependencies]
+proptest = "1"
