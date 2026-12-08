@@ -8,7 +8,8 @@ use geo::{Distance, Geodesic, Point};
 
 use crate::GeoCode;
 
-/// Pattern: Strategy – a way of measuring the distance between two points.
+/// Pattern: Strategy – a way of measuring the distance between two points. Kit: `fs_geo::kit::MetricSuite` (feature
+/// `conformance`), run by every implementor.
 pub trait Metric {
     /// The distance as a measure with its unit.
     ///

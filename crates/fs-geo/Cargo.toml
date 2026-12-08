@@ -8,7 +8,13 @@ rust-version.workspace = true
 repository.workspace = true
 publish = ["freesynergy"]
 
+[features]
+# The conformance kit of `Metric` and `Specification` (`fs_geo::kit`). Test equipment, never in `default`.
+conformance = ["dep:fs-conformance", "dep:async-trait"]
+
 [dependencies]
+fs-conformance = { version = "0.1.7", registry = "freesynergy", optional = true }
+async-trait = { version = "0.1", optional = true }
 # The one coordinate type (`GeoPoint`), `Measure` and `UnitRef`; no second point type here.
 fs-types = { version = "0.1.7", registry = "freesynergy" }
 # The foreign crates stay behind this crate: no type of theirs is in a public signature.
@@ -17,3 +23,8 @@ geojson = { version = "1.0.0", features = ["geo-types"] }
 
 [dev-dependencies]
 proptest = "1"
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[[test]]
+name = "conformance"
+required-features = ["conformance"]

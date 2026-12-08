@@ -9,6 +9,8 @@
 
 mod bounds;
 mod code;
+#[cfg(feature = "conformance")]
+pub mod kit;
 mod line;
 mod metric;
 mod rfc5870;

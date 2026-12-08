@@ -6,7 +6,8 @@ use crate::GeoCode;
 use fs_types::coded::Coded;
 
 /// Pattern: Specification – says whether a text from outside meets one rule; deviation: instead of yes it answers
-/// with the object that was admitted (parse, don't validate).
+/// with the object that was admitted (parse, don't validate). Kit: `fs_geo::kit::SpecificationSuite` (feature
+/// `conformance`), run by every implementor.
 pub trait Specification {
     /// What a text that meets the rule is.
     type Met;
