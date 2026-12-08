@@ -5,6 +5,19 @@
 
 use std::fmt;
 
+use fs_types::coded::Coded;
+
+use crate::GeoCode;
+
+/// A number inside `-limit..=limit`; NaN and infinity are outside.
+fn within(degrees: f64, limit: f64) -> Result<f64, Coded<GeoCode>> {
+    if (-limit..=limit).contains(&degrees) {
+        Ok(degrees + 0.0)
+    } else {
+        Err(GeoCode::OutsideWgs84.failure())
+    }
+}
+
 /// A latitude in degrees, -90 to 90.
 #[derive(Clone, Copy, Debug, PartialEq, PartialOrd)]
 pub struct Latitude(pub(crate) f64);
@@ -14,6 +27,14 @@ pub struct Latitude(pub(crate) f64);
 pub struct Longitude(pub(crate) f64);
 
 impl Latitude {
+    /// A checked latitude.
+    ///
+    /// # Errors
+    /// [`GeoCode::OutsideWgs84`] outside -90..90.
+    pub fn new(degrees: f64) -> Result<Self, Coded<GeoCode>> {
+        within(degrees, 90.0).map(Self)
+    }
+
     /// The number, for the wire or a projection.
     #[must_use]
     pub fn degrees(self) -> f64 {
@@ -22,6 +43,14 @@ impl Latitude {
 }
 
 impl Longitude {
+    /// A checked longitude. -180 and 180 are both kept as written: they are different edges of a box.
+    ///
+    /// # Errors
+    /// [`GeoCode::OutsideWgs84`] outside -180..180.
+    pub fn new(degrees: f64) -> Result<Self, Coded<GeoCode>> {
+        within(degrees, 180.0).map(Self)
+    }
+
     /// The number, for the wire or a projection.
     #[must_use]
     pub fn degrees(self) -> f64 {
@@ -29,7 +58,8 @@ impl Longitude {
     }
 }
 
-/// The box between a western and an eastern, a southern and a northern edge.
+/// The box between a western and an eastern, a southern and a northern edge. A western edge east of the eastern
+/// one means the box crosses the antimeridian (RFC 7946 section 5.2).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Bounds {
     pub(crate) west: Longitude,
@@ -39,6 +69,45 @@ pub struct Bounds {
 }
 
 impl Bounds {
+    /// A box from its four edges, in the order of a `GeoJSON` `bbox`.
+    ///
+    /// # Errors
+    /// [`GeoCode::BoxOrder`] when the southern edge is north of the northern one. West greater than east is no
+    /// error: the box crosses the antimeridian.
+    pub fn new(
+        west: Longitude,
+        south: Latitude,
+        east: Longitude,
+        north: Latitude,
+    ) -> Result<Self, Coded<GeoCode>> {
+        if south > north {
+            return Err(GeoCode::BoxOrder.failure());
+        }
+        Ok(Self {
+            west,
+            south,
+            east,
+            north,
+        })
+    }
+
+    /// The box as boxes that do not cross the antimeridian: itself, or its part up to 180 and its part from -180.
+    #[must_use]
+    pub fn parts(&self) -> Vec<Self> {
+        if self.west <= self.east {
+            return vec![*self];
+        }
+        let up_to = Self {
+            east: Longitude(180.0),
+            ..*self
+        };
+        let from = Self {
+            west: Longitude(-180.0),
+            ..*self
+        };
+        vec![up_to, from]
+    }
+
     /// Western edge.
     #[must_use]
     pub fn west(&self) -> Longitude {

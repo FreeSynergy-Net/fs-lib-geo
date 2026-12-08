@@ -32,6 +32,8 @@ pub enum GeoCode {
     Ring,
     /// The result cannot be written as a measure.
     Measure,
+    /// A box whose southern edge is north of its northern one.
+    BoxOrder,
 }
 
 impl ErrorCode for GeoCode {
@@ -49,6 +51,7 @@ impl ErrorCode for GeoCode {
         Self::Line,
         Self::Ring,
         Self::Measure,
+        Self::BoxOrder,
     ];
 
     fn as_str(self) -> &'static str {
@@ -64,6 +67,7 @@ impl ErrorCode for GeoCode {
             Self::Line => "line",
             Self::Ring => "ring",
             Self::Measure => "measure",
+            Self::BoxOrder => "box-order",
         }
     }
 }
