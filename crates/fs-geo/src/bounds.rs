@@ -66,7 +66,11 @@ impl Bounds {
 
 impl fmt::Display for Bounds {
     /// `west,south,east,north`, the order of a `GeoJSON` `bbox` (RFC 7946 section 5).
-    fn fmt(&self, _f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        todo!()
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "{},{},{},{}",
+            self.west.0, self.south.0, self.east.0, self.north.0
+        )
     }
 }

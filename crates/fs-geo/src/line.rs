@@ -3,6 +3,7 @@
 //! Pattern: Value object – two ends; it tells its length (through a [`Metric`]) and its shape itself.
 
 use fs_types::{GeoPoint, Measure};
+use geojson::{Geometry, GeometryValue};
 
 use crate::{GeoProblem, Metric, Shape};
 
@@ -36,13 +37,17 @@ impl StraightLine {
     ///
     /// # Errors
     /// As [`Metric::distance`].
-    pub fn length(&self, _metric: &impl Metric) -> Result<Measure, GeoProblem> {
-        todo!()
+    pub fn length(&self, metric: &impl Metric) -> Result<Measure, GeoProblem> {
+        metric.distance(&self.from, &self.to)
     }
 
     /// The line as a `LineString` of its two ends. It is not cut at the antimeridian (RFC 7946 section 3.1.9).
     #[must_use]
     pub fn shape(&self) -> Shape {
-        todo!()
+        let coordinates = [self.from, self.to]
+            .iter()
+            .map(|end| end.to_geojson_position().into())
+            .collect();
+        Shape(Geometry::new(GeometryValue::LineString { coordinates }))
     }
 }

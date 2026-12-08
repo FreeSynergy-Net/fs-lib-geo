@@ -2,7 +2,8 @@
 //!
 //! Pattern: Strategy – one object per way of measuring, each an Adapter over a metric of `geo`.
 
-use fs_types::{GeoPoint, Measure};
+use fs_types::{Decimal, GeoPoint, Measure, UnitRef};
+use geo::{Distance, Geodesic, Point};
 
 use crate::GeoProblem;
 
@@ -21,7 +22,11 @@ pub trait Metric {
 pub struct Wgs84Geodesic;
 
 impl Metric for Wgs84Geodesic {
-    fn distance(&self, _from: &GeoPoint, _to: &GeoPoint) -> Result<Measure, GeoProblem> {
-        todo!()
+    fn distance(&self, from: &GeoPoint, to: &GeoPoint) -> Result<Measure, GeoProblem> {
+        let on_plane = |p: &GeoPoint| Point::new(p.lon(), p.lat());
+        let metres = Geodesic.distance(on_plane(from), on_plane(to));
+        let value = Decimal::parse(&format!("{metres:.3}")).map_err(|_| GeoProblem::Measure)?;
+        let unit = UnitRef::ece("MTR").map_err(|_| GeoProblem::Measure)?;
+        Ok(Measure::new(value, unit))
     }
 }
