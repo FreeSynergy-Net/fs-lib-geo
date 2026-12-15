@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.0.1 (not released)
+## 0.0.1 - 15.12.2026
+
+Working version, only lightly tested, may change.
 
 - `fs-geo`: strict `geo:` URI reading (RFC 5870), `GeoJSON` geometry check (RFC 7946), bounding box, geodesic distance
   and straight line on WGS 84. Moved from fs-maps.
