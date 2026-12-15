@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `Shape::contains(&GeoPoint)`: whether a point lies in a checked geometry, its edge counted as in (additive; for the area match of CUT-alert AL-2a).
+
 ## 0.0.1 - 15.12.2026
 
 Working version, only lightly tested, may change.

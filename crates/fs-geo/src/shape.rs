@@ -3,7 +3,8 @@
 //! Pattern: Adapter – our object around the geometry of `geojson`; `geo` computes on it. It is only made by a
 //! [`crate::Specification`] or from our own objects, so it is always valid WGS 84.
 
-use geo::{BoundingRect, CoordsIter, MultiPoint, Point};
+use fs_kernel_types::GeoPoint;
+use geo::{BoundingRect, CoordsIter, Intersects, MultiPoint, Point};
 
 use crate::{Bounds, Latitude, Longitude};
 
@@ -27,6 +28,18 @@ impl Shape {
             east: Longitude(rect.max().x),
             north: Latitude(rect.max().y),
         })
+    }
+
+    /// Whether the point lies in the shape, its edge included: a point on the border of an area, or on a line or
+    /// a point of the shape, counts as in. It is plain longitude/latitude geometry (as RFC 7946 section 3.1.1
+    /// defines it): a shape that crosses the antimeridian uncut is taken the long way round, and height and
+    /// uncertainty of the point are not part of it.
+    #[must_use]
+    pub fn contains(&self, point: &GeoPoint) -> bool {
+        let Ok(geometry) = geo::Geometry::<f64>::try_from(&self.0) else {
+            return false;
+        };
+        geometry.intersects(&Point::new(point.lon(), point.lat()))
     }
 
     /// The geometry as `GeoJSON` text, for the wire or a file.
