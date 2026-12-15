@@ -236,20 +236,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
-name = "fs-conformance"
-version = "0.1.11"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=8f25e487b0a0b5b51759bdea99f6e4cbebe6a395#8f25e487b0a0b5b51759bdea99f6e4cbebe6a395"
-dependencies = [
- "fs-kernel-types-conformance",
-]
-
-[[package]]
 name = "fs-geo"
 version = "0.0.1"
 dependencies = [
  "async-trait",
- "fs-conformance",
- "fs-types",
+ "fs-kernel-types",
+ "fs-kernel-types-conformance",
  "geo",
  "geojson",
  "proptest",
@@ -258,12 +250,14 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-types"
-version = "0.1.11"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=8f25e487b0a0b5b51759bdea99f6e4cbebe6a395#8f25e487b0a0b5b51759bdea99f6e4cbebe6a395"
+version = "0.1.13"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "13745b8eb66e8ee24057a259bd00622f9ff8db73543b19de408087014165a853"
 dependencies = [
  "capnp",
  "chrono",
  "geo-uri",
+ "gtin-validate",
  "idna",
  "iri-string",
  "jiff-tzdb",
@@ -284,18 +278,11 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-types-conformance"
-version = "0.1.11"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=8f25e487b0a0b5b51759bdea99f6e4cbebe6a395#8f25e487b0a0b5b51759bdea99f6e4cbebe6a395"
+version = "0.1.13"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "1962acf0cfbd1ecf9a9e2bea0d153f2e3b0ce778a4c9d92f19c9a6abc9d2e94c"
 dependencies = [
  "async-trait",
- "fs-kernel-types",
-]
-
-[[package]]
-name = "fs-types"
-version = "0.1.11"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=8f25e487b0a0b5b51759bdea99f6e4cbebe6a395#8f25e487b0a0b5b51759bdea99f6e4cbebe6a395"
-dependencies = [
  "fs-kernel-types",
 ]
 
@@ -432,6 +419,12 @@ dependencies = [
  "r-efi 7.2.0",
  "rand_core 0.10.1",
 ]
+
+[[package]]
+name = "gtin-validate"
+version = "1.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f8dcd052304ae859a92970ad73e443155a1683e3c95f92ec9104cba739d2e64c"
 
 [[package]]
 name = "hash32"

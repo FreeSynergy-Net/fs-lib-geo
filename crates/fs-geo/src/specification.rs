@@ -3,7 +3,7 @@
 //! Pattern: Specification – each rule of a standard over WGS 84 data is an object.
 
 use crate::GeoCode;
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// Pattern: Specification – says whether a text from outside meets one rule; deviation: instead of yes it answers
 /// with the object that was admitted (parse, don't validate). Kit: `fs_geo::kit::SpecificationSuite` (feature

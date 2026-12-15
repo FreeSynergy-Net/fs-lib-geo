@@ -2,7 +2,7 @@
 //!
 //! Pattern: Adapter – what a rule admits writes itself as the text that rule reads.
 
-use fs_types::GeoPoint;
+use fs_kernel_types::GeoPoint;
 
 use crate::Shape;
 

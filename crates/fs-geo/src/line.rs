@@ -2,8 +2,8 @@
 //!
 //! Pattern: Value object – two ends; it tells its length (through a [`Metric`]) and its shape itself.
 
-use fs_types::coded::Coded;
-use fs_types::{GeoPoint, Measure};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{GeoPoint, Measure};
 use geojson::{Geometry, GeometryValue};
 
 use crate::{GeoCode, Metric, Shape};

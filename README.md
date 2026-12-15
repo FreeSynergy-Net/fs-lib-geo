@@ -16,6 +16,6 @@ plans no routes. Not released yet.
 
 ## For developers
 
-- Crate `fs-geo`. Points are `fs_types::GeoPoint`, distances are `fs_types::Measure`.
-- It stands on `geo`, `geojson` and (through `fs-types`) `geo-uri`; none of their types is in the interface.
+- Crate `fs-geo`. Points are `fs_kernel_types::GeoPoint`, distances are `fs_kernel_types::Measure`.
+- It stands on `geo`, `geojson` and (through `fs-kernel-types`) `geo-uri`; none of their types is in the interface.
 - Licence: MIT OR Apache-2.0.

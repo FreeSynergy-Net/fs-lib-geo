@@ -3,8 +3,8 @@
 //! Pattern: Strategy – each rule is one pair of points and what their distance must be.
 
 use async_trait::async_trait;
-use fs_conformance::{Cx, Rule, RuleId, Suite, SuiteId, Verdict};
-use fs_types::{Decimal, GeoPoint, Measure, UnitRef};
+use fs_kernel_types::{Decimal, GeoPoint, Measure, UnitRef};
+use fs_kernel_types_conformance::{Cx, Rule, RuleId, Suite, SuiteId, Verdict};
 
 use super::GeoKitCode;
 use crate::Metric;

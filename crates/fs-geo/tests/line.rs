@@ -1,7 +1,7 @@
 //! Geodesic distance and the straight line (W1), against known lengths on the WGS 84 ellipsoid.
 
 use fs_geo::{Metric, Rfc7946, Specification, StraightLine, Wgs84Geodesic};
-use fs_types::GeoPoint;
+use fs_kernel_types::GeoPoint;
 
 fn at(lat: f64, lon: f64) -> GeoPoint {
     GeoPoint::from_lat_lon(lat, lon).unwrap()

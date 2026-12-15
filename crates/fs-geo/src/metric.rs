@@ -2,8 +2,8 @@
 //!
 //! Pattern: Strategy – one object per way of measuring, each an Adapter over a metric of `geo`.
 
-use fs_types::coded::Coded;
-use fs_types::{Decimal, GeoPoint, Measure, UnitRef};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{Decimal, GeoPoint, Measure, UnitRef};
 use geo::{Distance, Geodesic, Point};
 
 use crate::GeoCode;

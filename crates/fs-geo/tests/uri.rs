@@ -1,8 +1,8 @@
 //! The tests of the former `geouri.rs` of fs-maps, on `Rfc5870` and `GeoPoint`.
 
 use fs_geo::{GeoCode, Rfc5870, Specification};
-use fs_types::GeoPoint;
-use fs_types::coded::{ErrorCode, Param, message_key};
+use fs_kernel_types::GeoPoint;
+use fs_kernel_types::coded::{ErrorCode, Param, message_key};
 use proptest::prelude::*;
 
 fn read(text: &str) -> GeoPoint {

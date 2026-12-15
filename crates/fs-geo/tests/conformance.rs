@@ -1,12 +1,12 @@
 //! Every implementor of `Metric` and `Specification` runs the kit of its trait; mutants prove the rules can fail.
 
-use fs_conformance::{Applied, Mutant, MutantId, Options, RuleId, prove, run};
 use fs_geo::kit::{MetricFixture, MetricSuite, SpecificationFixture, SpecificationSuite, ToWire};
 use fs_geo::{
     GeoCode, Metric, Rfc5870, Rfc7946, Rfc7946Feature, Specification, StoredGeometry, Wgs84Geodesic,
 };
-use fs_types::coded::Coded;
-use fs_types::{Decimal, GeoPoint, Measure, UnitRef};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{Decimal, GeoPoint, Measure, UnitRef};
+use fs_kernel_types_conformance::{Applied, Mutant, MutantId, Options, RuleId, prove, run};
 
 const POINT: &str = r#"{"type":"Point","coordinates":[9.99,53.55]}"#;
 const POLYGON: &str = r#"{"type":"Polygon","coordinates":[[[0,0],[2,0],[2,1],[0,0]]]}"#;

@@ -6,7 +6,7 @@ use std::fmt;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
 use async_trait::async_trait;
-use fs_conformance::{Cx, Rule, RuleId, Suite, SuiteId, Verdict};
+use fs_kernel_types_conformance::{Cx, Rule, RuleId, Suite, SuiteId, Verdict};
 
 use super::{GeoKitCode, ToWire};
 use crate::Specification;

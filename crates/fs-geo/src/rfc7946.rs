@@ -3,7 +3,7 @@
 //! Pattern: Specification – one object per strictness; `geojson` reads the JSON, the rules of the RFC that it does
 //! not check are ours: length and range of every position, length of lines, closing of rings.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 use geojson::{Feature, Geometry, GeometryValue, Position};
 
 use crate::{GeoCode, Shape, Specification};

@@ -1,14 +1,14 @@
 //! `geo:` URIs, RFC 5870, read strictly.
 //!
-//! Pattern: Specification – the grammar of the RFC in front of the reader of `fs-types` (`GeoPoint::from_geo_uri`,
+//! Pattern: Specification – the grammar of the RFC in front of the reader of `fs-kernel-types` (`GeoPoint::from_geo_uri`,
 //! on the crate `geo-uri`).
 //!
 //! Ours because `geo-uri` 0.2.5 is more liberal than the RFC: it takes `+1`, `1.`, `.5`, empty and badly named
 //! parameters, and silently ignores a `u` or `crs` it does not find in front. It also leaves the longitude of a
 //! pole as written, which the RFC wants compared as 0. Writing a URI is `GeoPoint::to_geo_uri`.
 
-use fs_types::GeoPoint;
-use fs_types::coded::Coded;
+use fs_kernel_types::GeoPoint;
+use fs_kernel_types::coded::Coded;
 
 use crate::{GeoCode, Specification};
 
