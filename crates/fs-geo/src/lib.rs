@@ -11,18 +11,26 @@ mod bounds;
 mod code;
 #[cfg(feature = "conformance")]
 pub mod kit;
+#[cfg(feature = "compute")]
 mod line;
+#[cfg(feature = "compute")]
 mod metric;
 mod rfc5870;
+#[cfg(feature = "compute")]
 mod rfc7946;
+#[cfg(feature = "compute")]
 mod shape;
 mod specification;
 
 pub use bounds::{Bounds, Latitude, Longitude};
 pub use code::GeoCode;
+#[cfg(feature = "compute")]
 pub use line::StraightLine;
+#[cfg(feature = "compute")]
 pub use metric::{Metric, Wgs84Geodesic};
 pub use rfc5870::Rfc5870;
+#[cfg(feature = "compute")]
 pub use rfc7946::{Rfc7946, Rfc7946Feature, StoredGeometry};
+#[cfg(feature = "compute")]
 pub use shape::Shape;
 pub use specification::Specification;

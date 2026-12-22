@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.0.2 - 23.12.2026
 
+- Changed: the kernel family is the 0.8 one (`fs-kernel-types` 0.2.1; pin only).
+- Added: feature `compute` (on by default) holds the calculations over `geo` and `geojson`; without it the value types (`Bounds`, `Latitude`, `Longitude`, `GeoCode`, RFC 5870, `Specification`) build with no `geo` and no `rstar`, so a crate that only holds values does not pull them in (additive).
 - `Shape::contains(&GeoPoint)`: whether a point lies in a checked geometry, its edge counted as in (additive; for the area match of CUT-alert AL-2a).
 
 ## 0.0.1 - 15.12.2026
