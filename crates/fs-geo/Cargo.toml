@@ -13,10 +13,10 @@ publish = ["freesynergy"]
 conformance = ["dep:fs-kernel-types-conformance", "dep:async-trait"]
 
 [dependencies]
-fs-kernel-types-conformance = { version = "0.1.13", registry = "freesynergy", optional = true }
+fs-kernel-types-conformance = { version = "0.2.1", registry = "freesynergy", optional = true }
 async-trait = { version = "0.1", optional = true }
 # The one coordinate type (`GeoPoint`), `Measure` and `UnitRef`; no second point type here.
-fs-kernel-types = { version = "0.1.13", registry = "freesynergy" }
+fs-kernel-types = { version = "0.2.1", registry = "freesynergy" }
 # The foreign crates stay behind this crate: no type of theirs is in a public signature.
 geo = { version = "0.34.0", default-features = false }
 geojson = { version = "1.0.0", features = ["geo-types"] }
