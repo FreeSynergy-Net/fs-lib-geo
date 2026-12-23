@@ -23,3 +23,9 @@ What is left to complete this repo.
 - [ ] 21.12. Remaining review cards and checks · Rename of the feature type; the planned step K1 not done; Windows, lint, minimum-version checks and branch CI not run
 - [ ] 21.12. Road search needs its own search index per region · Road search needs its own search index per region, not only tiles
 - [ ] 21.12. Straight line not densified or cut at the antimeridian · The straight line has two ends only; drawing needs densifying and the antimeridian cut
+
+## Cards from the old central list (audit 23.12.2026; triage by the owner)
+
+### Converting every program (blueprint and forms, no own code)
+- [ ] Check GeoJSON support for maps; it becomes step P3 in fs-lib-geo.
+- [ ] Check point-in-polygon: within tests only bounding boxes; evaluate crate geo 0.33.1 and write an ADR.
