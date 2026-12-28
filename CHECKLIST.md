@@ -29,3 +29,5 @@ What is left to complete this repo.
 ### Converting every program (blueprint and forms, no own code)
 - [ ] Check GeoJSON support for maps; it becomes step P3 in fs-lib-geo.
 - [ ] Check point-in-polygon: within tests only bounding boxes; evaluate crate geo 0.33.1 and write an ADR.
+- [ ] 28.12.2026 MOVE TO THE CORE LINE (card of the maps module move, fs-module-map CHECKLIST H0; ruled 28.12.2026): the maps module and the component `fs-components-map` move to the core family (`fs-core-value` and friends, no `fs-kernel-*` in new parts). This lib is a consumer of the kernel line: its coordinate and bounds types (today built on fs-kernel-types 0.2.5). The core `Place` (a `geo:` URI) and `PageRequest` / `PageSize` come into `fs-core-value` 0.5.0 (card in fs-core-registry); `Zoom`, `Bounds`, `TileCount` and `SourceName` are built on the core `Place` and live in the map module's crate or a small core-family lib (decided in the map card H2), so this lib's types of that kind go there or are rebuilt on the core values in the same wave; no re-export of the old path, no adapter. Consumers to move in the same wave: fs-module-map, fs-components-map. Waits for registry 0.5.0.
+
