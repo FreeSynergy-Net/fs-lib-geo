@@ -296,7 +296,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-types"
 version = "0.2.5"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "b3858462e6bcb3a9356b712b492847b314022dc10754a71ee6d4710eff0d1719"
 dependencies = [
  "capnp",
@@ -327,7 +327,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-types-conformance"
 version = "0.2.5"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 checksum = "73e3e4f465acdb683fe52bf547623f5f78b0dbad9efc2af7af75b471c16c5b2f"
 dependencies = [
  "async-trait",

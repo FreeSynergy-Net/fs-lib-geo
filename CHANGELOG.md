@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The registry of our crates is read from the sparse index of the Repository: the address in `.cargo/config.toml` and the source lines of `Cargo.lock` are switched with the tool (`fs-ci pin-deps --registry`); no package or version changes. (AI-assisted by Claude Sonnet 5.5)
+
 ## 0.0.2 - 23.12.2026
 
 - Changed: the kernel family is the 0.8 one (`fs-kernel-types` 0.2.1; pin only).
